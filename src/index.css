@@ -1,0 +1,393 @@
+/* Скидання та базові стилі */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', 'Fira Sans',
+        'Droid Sans', 'Helvetica Neue', sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    background-color: #f5f5f5;
+    color: #333;
+}
+
+.app {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+header {
+    text-align: center;
+    margin-bottom: 30px;
+    padding: 20px 0;
+    border-bottom: 1px solid #ddd;
+}
+
+header h1 {
+    font-size: 2.5rem;
+    color: #2c3e50;
+}
+
+/* Стилі списку подій */
+.event-list h2 {
+    margin-bottom: 20px;
+    color: #2c3e50;
+}
+
+.events-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 20px;
+}
+
+.event-card {
+    background: white;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 4px 6px rgba(0, 0, 0.1);
+    transition: transform 0.3s ease;
+}
+
+.event-card:hover {
+    transform: translateY(-5px);
+}
+
+.event-card img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+}
+
+.event-info {
+    padding: 15px;
+}
+
+.event-info h3 {
+    margin-bottom: 10px;
+    color: #2c3e50;
+}
+
+.event-date,
+.event-location,
+.event-price {
+    margin-bottom: 8px;
+    font-size: 0.9rem;
+    color: #7f8c8d;
+}
+
+.select-event-btn {
+    background-color: #3498db;
+    color: white;
+    border: none;
+    padding: 10px 15px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 1rem;
+    margin-top: 10px;
+    width: 100%;
+}
+
+.select-event-btn:hover {
+    background-color: #2980b9;
+}
+
+/* Стилі вибору місць */
+.seat-selection h2 {
+    margin-bottom: 15px;
+    color: #2c3e50;
+}
+
+.event-details {
+    margin-bottom: 20px;
+    padding: 10px;
+    background-color: #ecf0f1;
+    border-radius: 4px;
+}
+
+.screen {
+    text-align: center;
+    padding: 10px;
+    background-color: #bdc3c7;
+    color: white;
+    font-weight: bold;
+    margin: 20px 0;
+    border-radius: 4px;
+}
+
+.seating-area {
+    margin: 20px 0;
+}
+
+.seat-row {
+    display: flex;
+    align-items: center;
+    margin-bottom: 10px;
+}
+
+.row-label {
+    width: 60px;
+    text-align: right;
+    font-weight: bold;
+    margin-right: 10px;
+}
+
+.seats {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    flex: 1;
+}
+
+.seat {
+    width: 30px;
+    height: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 0.8rem;
+    font-weight: bold;
+    transition: all 0.2s ease;
+}
+
+.seat.available {
+    background-color: #2ecc71;
+    color: white;
+}
+
+.seat.available:hover {
+    background-color: #27ae60;
+    transform: scale(1.1);
+}
+
+.seat.selected {
+    background-color: #e74c3c;
+    color: white;
+}
+
+.seat.unavailable {
+    background-color: #95a5a6;
+    cursor: not-allowed;
+}
+
+.selection-summary {
+    margin: 20px 0;
+    padding: 15px;
+    background-color: #ecf0f1;
+    border-radius: 4px;
+    text-align: center;
+}
+
+.seat-selection-actions {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 20px;
+}
+
+.back-btn,
+.add-to-cart-btn {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 1rem;
+}
+
+.back-btn {
+    background-color: #95a5a6;
+    color: white;
+}
+
+.back-btn:hover {
+    background-color: #7f8c8d;
+}
+
+.add-to-cart-btn {
+    background-color: #3498db;
+    color: white;
+}
+
+.add-to-cart-btn:hover:not(.disabled) {
+    background-color: #2980b9;
+}
+
+.add-to-cart-btn.disabled {
+    background-color: #bdc3c7;
+    cursor: not-allowed;
+}
+
+/* Стилі кошика */
+.cart {
+    background: white;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.cart h2 {
+    margin-bottom: 20px;
+    color: #2c3e50;
+}
+
+.cart-items {
+    margin-bottom: 20px;
+}
+
+.cart-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px;
+    border-bottom: 1px solid #eee;
+}
+
+.item-info {
+    flex: 1;
+}
+
+.item-info h4 {
+    margin-bottom: 5px;
+    color: #2c3e50;
+}
+
+.remove-item-btn {
+    background-color: #e74c3c;
+    color: white;
+    border: none;
+    padding: 8px 12px;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+.remove-item-btn:hover {
+    background-color: #c0392b;
+}
+
+.cart-summary {
+    text-align: right;
+}
+
+.cart-summary h3 {
+    margin-bottom: 15px;
+    font-size: 1.5rem;
+}
+
+.confirm-booking-btn {
+    background-color: #2ecc71;
+    color: white;
+    border: none;
+    padding: 12px 24px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 1.1rem;
+}
+
+.confirm-booking-btn:hover {
+    background-color: #27ae60;
+}
+
+/* Стилі підтвердження бронювання */
+.booking-confirmation {
+    background: white;
+    padding: 30px;
+    border-radius: 8px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    text-align: center;
+}
+
+.booking-confirmation h2 {
+    margin-bottom: 20px;
+    color: #27ae60;
+    font-size: 2rem;
+}
+
+.confirmation-message {
+    margin-bottom: 30px;
+}
+
+.confirmation-message p {
+    font-size: 1.2rem;
+    color: #2c3e50;
+}
+
+.booking-details {
+    text-align: left;
+    margin-bottom: 30px;
+}
+
+.booking-items {
+    margin: 20px 0;
+}
+
+.booking-item {
+    padding: 15px;
+    border: 1px solid #eee;
+    border-radius: 4px;
+    margin-bottom: 10px;
+}
+
+.booking-item h4 {
+    margin-bottom: 5px;
+    color: #2c3e50;
+}
+
+.total-amount {
+    text-align: right;
+    font-size: 1.5rem;
+    font-weight: bold;
+    margin-top: 20px;
+}
+
+.new-booking-btn {
+    background-color: #3498db;
+    color: white;
+    border: none;
+    padding: 12px 24px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 1.1rem;
+}
+
+.new-booking-btn:hover {
+    background-color: #2980b9;
+}
+
+/* Адаптивний дизайн */
+@media (max-width: 768px) {
+    .app {
+        padding: 10px;
+    }
+
+    header h1 {
+        font-size: 2rem;
+    }
+
+    .events-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .seat-selection-actions {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .back-btn,
+    .add-to-cart-btn {
+        width: 100%;
+    }
+
+    .cart-item {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+    }
+
+    .remove-item-btn {
+        align-self: flex-end;
+    }
+}
